@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d13"><title>Chrono — precision stopwatch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#080d13;--surface:#101820;--surface-2:#141f28;--line:
+    #24313b;--muted:#85939e;--text:#eef5f5;--mint:
+    #a7f06b;--mint-dim:
+#24351d;--orange:#ff9a65}*
+{box-sizing:border-box}body{margin:0;min-height:100vh;
+background:radial-gradient(ellipse at 50% 42%,#16251f 0%,#0b1217 38%,var(--bg) 74%);
+color:var(--text);font-family:Manrope,sans-serif;display:grid;place-items:center;padding:30px}.shell
+{width:min(100%,760px)}header{display:flex;align-items:center;justify-content:space-between;padding:0 4px 21px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;letter-spacing:.17em;text-transform:uppercase}.brand-icon{width:34px;height:34px;display:grid;place-items:center;color:var(--mint);border:1px solid #455b36;border-radius:11px;font-size:18px}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:9px;font-weight:500;letter-spacing:.18em}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.status-dot{width:8px;height:8px;border-radius:50%;background:#67747d}.status-dot.on{background:var(--mint);box-shadow:0 0 15px #a7f06b88}.card{overflow:hidden;border:1px solid #27343b;border-radius:26px;background:linear-gradient(145deg,#131d23f5,#0e151cf7);box-shadow:0 34px 100px #0007}.topline{display:flex;align-items:center;justify-content:space-between;padding:17px 23px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.session{display:flex;align-items:center;gap:9px}.session:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint)}.mode{font-family:'DM Mono',monospace;color:#aeb9bd;letter-spacing:.05em}.main{display:grid;grid-template-columns:1fr 170px;align-items:center;gap:10px;padding:32px 42px 28px}.readout{text-align:center;min-width:0}.label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.21em;text-transform:uppercase}.time{margin:14px 0 8px;font:400 clamp(44px,9.2vw,76px)/1 'DM Mono',monospace;letter-spacing:-.085em;white-space:nowrap;font-variant-numeric:tabular-nums}.time .fraction{color:var(--mint);font-size:.58em;letter-spacing:-.04em}.unit{color:#63717a;font:10px 'DM Mono',monospace;letter-spacing:.18em}.dial-wrap{display:grid;place-items:center}.dial{width:150px;height:150px;transform:rotate(-90deg)}.dial circle{fill:none;stroke-width:5}.dial .track{stroke:#26333a}.dial .progress{stroke:var(--mint);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .08s linear;filter:drop-shadow(0 0 5px #a7f06633)}.dial-center{position:absolute;text-align:center;pointer-events:none}.dial-container{position:relative;display:grid;place-items:center}.dial-value{font:500 19px 'DM Mono',monospace}.dial-caption{margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:.17em;text-transform:uppercase}.controls{display:flex;justify-content:center;align-items:center;gap:10px;padding:0 22px 27px}.button{min-height:45px;border:1px solid var(--line);border-radius:12px;padding:0 17px;background:#172129;color:var(--text);font:700 12px Manrope,sans-serif;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}.button:hover:not(:disabled){transform:translateY(-2px);border-color:#54634d;background:#1c292e}.button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.button:disabled{opacity:.38;cursor:not-allowed}.button.primary{min-width:132px;background:var(--mint);border-color:var(--mint);color:#11180c}.button.primary:hover:not(:disabled){background:#c0fb8c}.button.primary.paused{background:#293a2a;color:var(--mint);border-color:#506a3c}.laps{border-top:1px solid var(--line);padding:0 24px 17px}.lap-toolbar{display:flex;align-items:center;justify-content:space-between;padding:16px 1px 12px}.lap-title{display:flex;align-items:baseline;gap:9px;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.lap-count{color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:0}.lap-actions{display:flex;align-items:center;gap:7px}.small-btn{border:1px solid #2a3740;background:transparent;color:#aab5bb;border-radius:8px;padding:7px 9px;font:600 10px Manrope,sans-serif;cursor:pointer}.small-btn:hover:not(:disabled){color:var(--mint);border-color:#536148}.small-btn:disabled{opacity:.35;cursor:not-allowed}.lap-head,.lap-row{display:grid;grid-template-columns:.7fr 1fr 1fr 1fr;align-items:center}.lap-head{padding:8px 10px;color:#74828a;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.lap-head span:not(:first-child),.lap-row span:not(:first-child){text-align:right}.lap-list{margin:0;padding:0;list-style:none;max-height:190px;overflow:auto;scrollbar-color:#34413e transparent}.lap-row{padding:12px 10px;border-top:1px solid #1e2a31;font:12px 'DM Mono',monospace;font-variant-numeric:tabular-nums;animation:arrive .25s ease-out}.lap-row:first-child{background:#a7f06b09}.lap-row .lap-index{color:#9ba8ae}.lap-row .lap-delta{color:#bbc5c8}.lap-row.fastest .lap-index,.lap-row.fastest .lap-delta{color:var(--mint)}.lap-row.slowest .lap-index,.lap-row.slowest .lap-delta{color:var(--orange)}.empty{padding:23px 8px 27px;color:#7e8b90;text-align:center;font-size:11px}.empty strong{display:block;margin-bottom:4px;color:#c1ccca;font-size:12px}.empty span{color:#718079;font-size:10px}@keyframes arrive{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}.footer{display:flex;align-items:center;justify-content:space-between;padding:15px 5px;color:#65727a;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.keys{display:flex;gap:14px}.key{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-right:4px;border:1px solid #354148;border-radius:5px;color:#b4bfbc;font:10px 'DM Mono',monospace;text-transform:none}.credit{color:#78867a}@media(max-width:600px){body{padding:20px 14px}.main{grid-template-columns:1fr;padding:27px 17px 22px}.dial-wrap{display:none}.time{font-size:clamp(42px,12vw,66px)}.controls{gap:7px;padding:0 12px 22px}.button{padding:0 12px}.button.primary{min-width:108px}.laps{padding-inline:14px}.footer{align-items:flex-start;gap:10px}.keys{gap:7px;flex-wrap:wrap;justify-content:flex-end}.topline{padding-inline:17px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main class="shell"><header><div class="brand">
+    <span class="brand-icon" aria-hidden="true">◷</span><span>Chrono
+        <small>TIME, IN YOUR CONTROL</small></span></div><div class="status">
+            <span class="status-dot" id="statusDot"></span><span id="statusText" aria-live="polite">
+                Ready</span></div></header>
+<section class="card" aria-label="Precision stopwatch"><div class="topline"><span class="session">
+    Stopwatch</span><span class="mode" id="precisionLabel">
+        PRECISION · 1/100 SEC
+    </span></div>
+<div class="main"><div class="readout">
+    <div class="label">
+        Elapsed time
+    </div><div class="time" id="display" role="timer" aria-label="00 hours, 00 minutes, 00 seconds, 00 hundredths">
+        00:00:00<span class="fraction">.00</span>
+    </div><div class="unit">HOURS &nbsp; : &nbsp; MINUTES &nbsp; : &nbsp; SECONDS
+
+    </div></div><div class="dial-wrap"><div class="dial-container">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="50"/><circle class="progress" id="progress" cx="60" cy="60" r="50"/>
+        </svg><div class="dial-center"><div class="dial-value" id="dialValue">00:00</div><div class="dial-caption">
+            this minute</div></div></div></div></div>
+<div class="controls"><button class="button" id="resetBtn" type="button" disabled>Reset
+
+</button><button class="button primary" id="startBtn" type="button">Start</button>
+<button class="button" id="lapBtn" type="button" disabled>Lap</button></div>
+<div class="laps"><div class="lap-toolbar"><div class="lap-title">Lap history
+    <span class="lap-count" id="lapCount">0 LAPS</span></div><div class="lap-actions">
+        <button class="small-btn" id="precisionBtn" type="button" aria-label="Switch display precision">
+            1/100</button><button class="small-btn" id="soundBtn" type="button" aria-pressed="false">
+                Sound off</button><button class="small-btn" id="exportBtn" type="button" disabled>
+                    Export CSV</button></div></div><div class="lap-head"><span>Lap</span><span>Split
+
+                    </span><span>Lap time</span><span>Difference</span></div><ol class="lap-list" id="lapList" aria-label="Recorded lap times"><li class="empty" id="emptyState"><strong>Nothing on the clock yet</strong><span>Start timing, then tap Lap to capture a split.</span></li></ol></div></section>
+<footer class="footer"><div class="keys"><span><i class="key">Space</i>Start / pause</span><span><i class="key">L</i>Lap</span><span><i class="key">R</i>Reset</span></div><span class="credit">Made for the moments between</span></footer></main>
+<script>
+(()=>{const display=document.querySelector('#display'),
+startBtn=document.querySelector('#startBtn')
+,resetBtn=document.querySelector('#resetBtn'),
+lapBtn=document.querySelector('#lapBtn'),lapList=document.querySelector('#lapList'),
+emptyState=document.querySelector('#emptyState'),statusText=document.querySelector('#statusText'),
+statusDot=document.querySelector('#statusDot'),progress=document.querySelector('#progress'),
+dialValue=document.querySelector('#dialValue'),lapCount=document.querySelector('#lapCount'),
+precisionBtn=document.querySelector('#precisionBtn'),precisionLabel=document.querySelector('#precisionLabel'),
+soundBtn=document.querySelector('#soundBtn'),exportBtn=document.querySelector('#exportBtn');
+let elapsed=0,startedAt=0,frame=0,running=false,laps=[],precision=2,soundOn=false,audioContext;
+const circumference=2*Math.PI*50;progress.style.strokeDasharray=String(circumference);
+const currentTime=()=>elapsed+(running?performance.now()-startedAt:0),
+pad=(n,size=2)=>String(n).padStart(size,'0');function parts(ms){const cs=Math.floor(ms/10),
+secs=Math.floor(cs/100);return{cs,secs,hours:Math.floor(secs/3600),minutes:Math.floor(secs/60)%60,seconds:
+secs%60,centis:cs%100}}function renderTime(ms){const t=parts(ms),fraction=precision===2?pad(t.centis):
+String(Math.floor((ms%1000)/100));display.innerHTML=`${pad(t.hours)}:${pad(t.minutes)}:${pad(t.seconds)}
+<span class="fraction">.${fraction}</span>`;display.setAttribute('aria-label',`${pad(t.hours)} 
+hours, ${pad(t.minutes)} minutes, ${pad(t.seconds)} seconds, ${fraction} ${precision===2?'hundredths':'tenths'}`);
+dialValue.textContent=`${pad(t.minutes)}:${pad(t.seconds)}`;
+progress.style.strokeDashoffset=String(circumference*(1-(ms%60000)/60000))}function tick()
+{renderTime(currentTime());frame=requestAnimationFrame(tick)}function setRunning
+(value){running=value;if(running){startedAt=performance.now();frame=requestAnimationFrame(tick);
+startBtn.textContent='Pause';startBtn.classList.add('paused');statusText.textContent='Timing';}
+else{cancelAnimationFrame(frame);startBtn.textContent=elapsed||laps.length?'Resume':'Start';
+startBtn.classList.remove('paused');statusText.textContent=elapsed||laps.length?'Paused':'Ready'}
+statusDot.classList.toggle('on',running);resetBtn.disabled=!running&&elapsed===0&&laps.length===0;
+lapBtn.disabled=!running;exportBtn.disabled=laps.length===0}startBtn.addEventListener('click',()=>{if(running)
+    {elapsed=currentTime();setRunning(false);renderTime(elapsed)}else setRunning(true)});
+    resetBtn.addEventListener('click',()=>{setRunning(false);elapsed=0;laps=[];renderTime(0);
+        lapList.replaceChildren(emptyState);emptyState.hidden=false;setRunning(false);renderLaps()});
+        lapBtn.addEventListener('click',()=>{const time=currentTime(),previous=laps[0]?.time||0;laps.unshift(
+            {time,delta:time-previous});renderLaps();playCue()});
+            precisionBtn.addEventListener('click',()=>{precision=precision===2?1:2;precisionBtn.textContent=precision===2?'1/100':'1/10';precisionLabel.textContent=`PRECISION · ${precision===2?'1/100 SEC':'1/10 SEC'}`;
+            renderTime(currentTime())});soundBtn.addEventListener('click',()=>{soundOn=!soundOn;soundBtn.textContent=soundOn?'Sound on':'Sound off';soundBtn.setAttribute('aria-pressed',String(soundOn));if(soundOn)playCue()});function playCue(){if(!soundOn)return;
+                try{audioContext??=new(window.AudioContext||window.webkitAudioContext)();
+                    const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();oscillator.frequency.value=880;gain.gain.setValueAtTime(.08,audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+.12)}catch{}}function format(ms){const t=parts(ms);return`${pad(t.hours)}:${pad(t.minutes)}:${pad(t.seconds)}.${pad(t.centis)}`}function renderLaps(){emptyState.hidden=laps.length>0;lapCount.textContent=`${laps.length} ${laps.length===1?'LAP':'LAPS'}`;exportBtn.disabled=!laps.length;const ranked=[...laps].sort((a,b)=>a.delta-b.delta);lapList.replaceChildren(...laps.map((lap,index)=>{const row=document.createElement('li');row.className='lap-row'+(laps.length>1&&lap.delta===ranked[0].delta?' fastest':'')+(laps.length>1&&lap.delta===ranked.at(-1).delta?' slowest':'');for(const [cls,text] of [['lap-index',`Lap ${pad(laps.length-index)}`],['lap-split',format(lap.time)],['lap-time',format(lap.delta)],['lap-delta',`${lap.delta===ranked[0].delta&&laps.length>1?'BEST ':lap.delta===ranked.at(-1).delta&&laps.length>1?'SLOW ':''}${format(lap.delta)}`]]){const span=document.createElement('span');span.className=cls;span.textContent=text;row.append(span)}return row}))}exportBtn.addEventListener('click',()=>{const rows=[['Lap','Split time','Lap time','Difference'],...laps.slice().reverse().map((lap,index)=>[`Lap ${pad(index+1)}`,format(lap.time),format(lap.delta),`${lap.delta>=laps.reduce((min,item)=>Math.min(min,item.delta),Infinity)?'Best':lap.delta<=laps.reduce((max,item)=>Math.max(max,item.delta),-Infinity)?'Slowest':'—'} ${format(lap.delta)}`])];const csv=rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(',')).join('\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='chrono-laps.csv';link.click();URL.revokeObjectURL(url)});document.addEventListener('keydown',event=>{if(event.repeat||event.target.matches('input,textarea,select,button'))return;if(event.code==='Space'){event.preventDefault();startBtn.click()}else if(event.key.toLowerCase()==='l'&&running)lapBtn.click();
+else if(event.key.toLowerCase()==='r'&&!running&&!resetBtn.disabled)resetBtn.click()});renderTime(0)})();
+</script>
+</body>
+</html>
